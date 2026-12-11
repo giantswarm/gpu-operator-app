@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.4] - 2026-12-11
+
 ### Fixed
 
 - Chart: Keep `/busybox` on the `PATH` set through `gpu-operator.validator.toolkit.env`. The operator also sets this environment on the `toolkit-validation` init container of GPU Feature Discovery and the DCGM exporter. Since GPU Operator v26.7.2 the wait loop of that container calls `grep`, which the image only has in `/busybox`, so both stayed in `Init` forever: no DCGM metrics and no `nvidia.com/gpu.*` node labels.
@@ -97,7 +99,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial `gpu-operator`.
 
-[Unreleased]: https://github.com/giantswarm/gpu-operator-app/compare/v1.4.3...HEAD
+[Unreleased]: https://github.com/giantswarm/gpu-operator-app/compare/v1.4.4...HEAD
+[1.4.4]: https://github.com/giantswarm/gpu-operator-app/compare/v1.4.3...v1.4.4
 [1.4.3]: https://github.com/giantswarm/gpu-operator-app/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/giantswarm/gpu-operator-app/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/giantswarm/gpu-operator-app/compare/v1.4.0...v1.4.1

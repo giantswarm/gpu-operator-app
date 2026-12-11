@@ -59,7 +59,7 @@ Helm runs the hooks of an uninstall after the release's objects are gone, the ch
 | global.imageRegistry | string | `"gsoci.azurecr.io"` |  |
 | gpu-operator.validator.repository | string | `"gsoci.azurecr.io/giantswarm"` |  |
 | gpu-operator.validator.toolkit.env[0].name | string | `"PATH"` |  |
-| gpu-operator.validator.toolkit.env[0].value | string | `"/opt/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"` |  |
+| gpu-operator.validator.toolkit.env[0].value | string | `"/opt/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/busybox"` |  |
 | gpu-operator.operator.repository | string | `"gsoci.azurecr.io/giantswarm"` |  |
 | gpu-operator.driver.enabled | bool | `false` |  |
 | gpu-operator.driver.repository | string | `"gsoci.azurecr.io/giantswarm"` |  |

@@ -38,10 +38,14 @@ gpu-operator:
     ## container PATH. Without this the toolkit validator fails with
     ## `exec: "nvidia-smi": executable file not found in $PATH` and blocks the
     ## device plugin, GFD and DCGM from ever starting.
+    ## The operator sets the same environment on the `toolkit-validation` init
+    ## container of GFD and the DCGM exporter. Its wait loop calls `grep` and
+    ## `sleep`, which the image only has in /busybox, so that directory has to
+    ## stay on the PATH.
     toolkit:
       env:
         - name: PATH
-          value: /opt/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+          value: /opt/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/busybox
 
   ## @section Operator parameters
 
